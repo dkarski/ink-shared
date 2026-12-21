@@ -1,0 +1,31 @@
+<section class="fit">
+ <div class="row"><h2>Projekt</h2><label class="check"><input type="checkbox" id="guides">Pokaż siatkę 40 × 40</label></div>
+ <div class="row" style="margin-top:12px">
+  <select id="chooseDesign" aria-label="Edytowana ikona"></select>
+  <input id="source" type="file" accept=".svg,image/svg+xml" hidden>
+  <button id="open">Wczytaj SVG</button>
+ </div>
+ <small id="problem" role="alert" hidden></small>
+ <small>Wczytaj ikonę 81 × 81 ze stałą ramką. Suwaki zmieniają tylko znak.</small>
+</section>
+<section>
+ <div class="row"><h2>Rozmiar i położenie</h2><button id="fit">Dopasuj do 40 j.</button></div>
+ <label for="scale">Skala <output id="scaleValue"></output></label>
+ <input id="scale" type="range" min="0.5" max="1.6" step=".001" value="1">
+ <label for="x">W poziomie <output id="xValue"></output></label>
+ <input id="x" type="range" min="-8" max="8" step=".1" value="0">
+ <label for="y">W pionie <output id="yValue"></output></label>
+ <input id="y" type="range" min="-8" max="8" step=".1" value="0">
+ <label class="check"><input type="checkbox" id="lock" checked>Zachowaj grubość konturów</label>
+ <small>Wypełnione kształty, w tym cyfry zamienione na ścieżki, skalują się razem ze znakiem.</small>
+</section>
+<section>
+ <div class="row"><h2>Pomiar znaku</h2><button id="center">Wyśrodkuj</button></div>
+ <div id="measurements">
+  <div><small>Szerokość</small><output id="mw"></output></div>
+  <div><small>Wysokość</small><output id="mh"></output></div>
+  <div><small>Kontury</small><output id="strokes"></output></div>
+ </div>
+ <small id="offset"></small>
+ <small id="feedback" role="status"></small>
+</section>

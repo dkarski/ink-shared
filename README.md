@@ -154,3 +154,13 @@ generates a deterministic catalog. `results` starts every check as not-run.
 Use `junit` only with XML from the current invocation and `record` for named
 flows or explicit human observations. A binding is not evidence of execution.
 Run `python3 -B -m unittest discover -s tools` before delivery.
+
+### Icon studio (Ink Tools 0.3.0)
+
+[Build a local SVG workbench](tools/icons/README.md) with one or more
+framed projects. The shared preview supports comparison pages, grid overlays,
+position swaps and original-size inspection. The editor measures coverage
+and bounds, adjusts the glyph and exports SVG. A project can supply its own
+geometry panel and local reference images. Keep private reference sets,
+project-specific design decisions and generated HTML outside this repository.
+This is a source tool for authors. The app delivery list is unchanged.
