@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.dkarski.ink",
+    "module": "ink-ui",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.10.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2024.12.01"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ink-ui-0.2.0.aar",
+          "url": "ink-ui-0.2.0.aar",
+          "size": 13709,
+          "sha512": "6870987c48938fbf787baa020fe94711ced33e26ba48188ea8945759b56b9f5bb006c2ae31b2140af66ea9430a403044760796ad0df43cb1f423c69238aeaa8f",
+          "sha256": "e64ea34083310cfa1d0a6e5029ee705bf5cc5536b432903a1f965c16bac19050",
+          "sha1": "49046c7bb701945f88f997b375133b83db2cf570",
+          "md5": "5d4eb9aa3ccdb82c2df49eb2bcfc1e9a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.mudita",
+          "module": "MMD",
+          "version": {
+            "requires": "1.0.2"
+          }
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2024.12.01"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.0.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ink-ui-0.2.0.aar",
+          "url": "ink-ui-0.2.0.aar",
+          "size": 13709,
+          "sha512": "6870987c48938fbf787baa020fe94711ced33e26ba48188ea8945759b56b9f5bb006c2ae31b2140af66ea9430a403044760796ad0df43cb1f423c69238aeaa8f",
+          "sha256": "e64ea34083310cfa1d0a6e5029ee705bf5cc5536b432903a1f965c16bac19050",
+          "sha1": "49046c7bb701945f88f997b375133b83db2cf570",
+          "md5": "5d4eb9aa3ccdb82c2df49eb2bcfc1e9a"
+        }
+      ]
+    }
+  ]
+}
