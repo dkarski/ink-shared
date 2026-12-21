@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id), v=id=>Number($(id).value)
-const fmt=(n,d=2)=>n.toLocaleString('pl-PL',{maximumFractionDigits:d})
+const fmt=(n,d=2)=>n.toLocaleString('en-US',{maximumFractionDigits:d})
 const num=n=>Number(n.toFixed(4))
 const url=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)
 
@@ -21,7 +21,7 @@ function setReference(next){
  reference=next
  $('clear').hidden=!next
  $('notice').hidden=!next
- $('notice').textContent=next?'Porównujesz '+next.name+'. Ten plik służy wyłącznie do porównania.':''
+ $('notice').textContent=next?'Comparing '+next.name+'. This file is used for comparison only.':''
  showPage(page)
 }
 $('choose').onclick=()=>$('reference').click()
@@ -39,7 +39,7 @@ $('reference').onchange=async e=>{
  }catch{
    URL.revokeObjectURL(img.src)
    $('notice').hidden=false
-   $('notice').textContent='Nie udało się otworzyć obrazu. Wybierz poprawny plik SVG.'
+   $('notice').textContent='The image could not be opened. Choose a valid SVG file.'
  }
 }
 
@@ -62,8 +62,8 @@ function showPage(n){
    img.src=live?$('actual').src:ref.src
    label.textContent=live?activeName:ref.name
    tile.append(img,label)
-   tile.title=live?'Pokaż powiększenie':('Zamień z projektem · '+label.textContent)
-   tile.setAttribute('aria-label',live?activeName+' · pokaż powiększenie':tile.title)
+   tile.title=live?'Show zoomed view':('Swap with the project · '+label.textContent)
+   tile.setAttribute('aria-label',live?activeName+' · show zoomed view':tile.title)
    tile.onclick=()=>{
      if(live){setView(false);$('showDetail').focus({preventScroll:true});return}
      const old=order.indexOf(-1)
@@ -98,7 +98,7 @@ function coverage(src,measure=false){
   if(measure)measure(data)
   let ink=0
   for(let i=3;i<data.length;i+=4)ink+=data[i]
-  $('mass').textContent='Czerń znaku · '+fmt(ink*100/(255*648*648),1)+'% kafla'
+  $('mass').textContent='Glyph ink · '+fmt(ink*100/(255*648*648),1)+'% of the tile'
  }
  img.src=src
 }

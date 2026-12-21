@@ -19,24 +19,24 @@ function validTransform(text){
 }
 function parseIcon(text){
  const fail=reason=>{throw Error(reason)}
- if(/<!DOCTYPE|<\?/i.test(text.replace(/^\s*<\?xml [^?]*\?>/,'')))fail('Użyj prostego SVG bez dodatkowych deklaracji.')
+ if(/<!DOCTYPE|<\?/i.test(text.replace(/^\s*<\?xml [^?]*\?>/,'')))fail('Use a plain SVG without extra declarations.')
  const doc=new DOMParser().parseFromString(text,'image/svg+xml'),root=doc.documentElement
  if(root.nodeName!=='svg'||root.namespaceURI!==ns||root.getAttribute('viewBox')!=='0 0 81 81'||
     ['width','height'].some(a=>root.getAttribute(a)!=='81')||
     [...root.attributes].some(a=>!['xmlns','width','height','viewBox'].includes(a.name)))
-   fail('Wymagany jest SVG 81 × 81 z viewBox="0 0 81 81".')
+   fail('An 81 × 81 SVG with viewBox="0 0 81 81" is required.')
  const frame=root.firstElementChild
  if(!frame||frame.nodeName!=='path'||frame.getAttribute('d')!==data.frame||
     frame.getAttribute('fill-rule')!=='evenodd'||frame.hasAttribute('transform')||
     frame.hasAttribute('stroke')||frame.getAttribute('fill')==='none'||root.children.length<2)
-   fail('Pierwszą ścieżką musi być ramka z szablonu. Dodaj znak za nią.')
+   fail('The first path must be the template frame. Add the glyph after it.')
  for(const el of root.querySelectorAll('*')){
    if(el.namespaceURI!==ns||!['path','g'].includes(el.nodeName)||
       (el.nodeName==='path'&&(!el.hasAttribute('d')||el.children.length)))
-     fail('Zostaw tylko grupy i ścieżki. Zamień tekst i figury na ścieżki.')
+     fail('Keep only groups and paths. Convert text and shapes to paths.')
    for(const a of el.attributes){
      if(a.name==='transform'&&el.nodeName==='g'&&validTransform(a.value))continue
-     if(!Object.hasOwn(attrs,a.name)||!attrs[a.name].test(a.value))fail('Nieobsługiwany atrybut lub wartość: '+a.name)
+     if(!Object.hasOwn(attrs,a.name)||!attrs[a.name].test(a.value))fail('Unsupported attribute or value: '+a.name)
    }
  }
  // Ignore comments, whitespace and text nodes, including any editor metadata.
@@ -123,15 +123,15 @@ function displayMetrics(pixels,widths,passes){
      return
    }
  }
- $('mw').textContent=empty?'—':fmt(w,1)+' j.'
- $('mh').textContent=empty?'—':fmt(h,1)+' j.'
- $('strokes').textContent=widths.size?[...new Set([...widths].map(w=>fmt(w)))].join(' / ')+' j.':'—'
- $('offset').textContent=empty?'':'Przesunięcie środka · X '+fmt(x,1)+' j. · Y '+fmt(y,1)+' j.'
+ $('mw').textContent=empty?'—':fmt(w,1)+' u'
+ $('mh').textContent=empty?'—':fmt(h,1)+' u'
+ $('strokes').textContent=widths.size?[...new Set([...widths].map(w=>fmt(w)))].join(' / ')+' u':'—'
+ $('offset').textContent=empty?'':'Center offset · X '+fmt(x,1)+' u · Y '+fmt(y,1)+' u'
  const warnings=[]
- if(l<164||t<164||r>484||b>484)warnings.push('Znak wychodzi poza siatkę.')
- if([...widths].some(s=>Math.abs(s-2.5)>.05))warnings.push('Kontur różni się od 2,5 j.')
- if(Math.max(Math.abs(x),Math.abs(y))>2)warnings.push('Sprawdź położenie środka.')
- $('feedback').textContent=empty?'Brak widocznego znaku.':clipped?'Znak dochodzi do krawędzi. Zmniejsz skalę.':warnings.join(' ')||'Znak mieści się w siatce.'
+ if(l<164||t<164||r>484||b>484)warnings.push('The glyph extends beyond the grid.')
+ if([...widths].some(s=>Math.abs(s-2.5)>.05))warnings.push('A stroke differs from 2.5 u.')
+ if(Math.max(Math.abs(x),Math.abs(y))>2)warnings.push('Check the center position.')
+ $('feedback').textContent=empty?'No visible glyph.':clipped?'The glyph reaches the edge. Reduce the scale.':warnings.join(' ')||'The glyph fits the grid.'
  $('feedback').classList.toggle('warning',empty||clipped||warnings.length>0)
  $('fit').disabled=$('center').disabled=!bounds
  if(bounds)$('save').href=$('actual').src
@@ -143,9 +143,9 @@ function render(passes=0){
  $('save').removeAttribute('href')
  $('actual').src=$('big').src=url(svg)
  if($('menuClock'))$('menuClock').src=$('actual').src
- $('save').download=activeName+'-wariant.svg'
+ $('save').download=activeName+'-variant.svg'
  $('scaleValue').textContent=fmt(v('scale')*100,1)+'%'
- for(const id of ['x','y'])$(id+'Value').textContent=fmt(v(id),1)+' j.'
+ for(const id of ['x','y'])$(id+'Value').textContent=fmt(v(id),1)+' u'
  coverage(url(art),pixels=>displayMetrics(pixels,widths,passes))
 }
 $('center').onclick=()=>{

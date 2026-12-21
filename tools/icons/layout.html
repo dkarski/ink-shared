@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@@title@@</title>
 <style>
 *{box-sizing:border-box}body{max-width:1080px;padding:24px 30px;margin:auto;color:#18221f;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
@@ -89,36 +89,36 @@ header .row{flex-wrap:wrap}
 #open{white-space:nowrap}
 .menuHint{overflow-wrap:anywhere}
 </style>
-<header><h1>@@title@@</h1><div class="row"><button id="reset">@@reset@@</button><a id="save" download>Pobierz SVG</a></div></header>
+<header><h1>@@title@@</h1><div class="row"><button id="reset">@@reset@@</button><a id="save" download>Download SVG</a></div></header>
 <main>
 <div class="preview">
-<div class="views" role="group" aria-label="Podgląd ikony">
+<div class="views" role="group" aria-label="Icon preview">
 <button id="showMenu" aria-pressed="true">Menu</button>
-<button id="showDetail" aria-pressed="false">Powiększenie</button>
+<button id="showDetail" aria-pressed="false">Zoom</button>
 </div>
 <div id="menu">
-<div id="apps" role="group" aria-label="Układ aplikacji"></div>
-<div id="pages" class="pages" role="group" aria-label="Zestawy ikon">
+<div id="apps" role="group" aria-label="App layout"></div>
+<div id="pages" class="pages" role="group" aria-label="Icon sets">
 </div>
-<p class="menuHint">Kliknij ikonę, żeby zamienić ją miejscami z projektem.</p>
+<p class="menuHint">Click an icon to swap its place with the project.</p>
 <div class="menuOptions">
-<label><input type="checkbox" id="labels" checked> Pokaż nazwy</label>
+<label><input type="checkbox" id="labels" checked> Show names</label>
 <input id="reference" type="file" accept=".svg,image/svg+xml" hidden>
-<button id="choose">Porównaj SVG</button><button id="clear" hidden>Usuń z menu</button>
+<button id="choose">Compare SVG</button><button id="clear" hidden>Remove from menu</button>
 </div>
 <p class="menuHint" id="notice" role="status" hidden></p>
 </div>
 <article id="detail" hidden>
-<figure><div class="sample"><img id="big" width="270" alt="Powiększenie projektu"></div></figure>
+<figure><div class="sample"><img id="big" width="270" alt="Enlarged project"></div></figure>
 <div class="row"><figure><div class="sample"><img id="fixed" width="108" alt=""></div><figcaption>@@original@@</figcaption></figure>
-<figure><div class="sample"><img id="actual" width="108" alt=""></div><figcaption>Twój wariant · 108 px</figcaption></figure></div>
+<figure><div class="sample"><img id="actual" width="108" alt=""></div><figcaption>Your variant · 108 px</figcaption></figure></div>
 </article>
 </div>
 <div id="controls">
 @@panel@@
 <div id="stats"><span id="mass"></span><small>@@note@@</small></div>
 </div></main>
-<footer><span>1 j. = 1⅓ px w ikonie 108 px</span>@@footer@@</footer>
+<footer><span>1 u = 1⅓ px in a 108 px icon</span>@@footer@@</footer>
 <script>
 'use strict'
 const data=@@data@@

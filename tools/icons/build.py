@@ -15,8 +15,8 @@ def read(name):
     return (ROOT / name).read_text(encoding='utf-8')
 
 
-def render(data, *, title='Ink Tools · Ikony', reset='Przywróć oryginał',
-           original='Oryginał · 108 px', note='Pomiar przybliżony · 8 próbek na jednostkę osi',
+def render(data, *, title='Ink Tools · Icons', reset='Restore original',
+           original='Original · 108 px', note='Approximate measurement · 8 samples per axis unit',
            footer='', panel=None, editor=None):
     """Panel, editor and footer are trusted source code. Put user input only in data."""
     if not data['pages']:
@@ -48,7 +48,7 @@ def studio(paths, pages=None, *, frame=None, **options):
     if not designs:
         raise ValueError('Supply at least one design')
     if pages is None:
-        pages = [dict(title='Projekty', refs=[
+        pages = [dict(title='Projects', refs=[
             dict(name=d['name'], src='data:image/svg+xml;charset=utf-8,'+quote(d['svg'], safe=''))
             for d in designs
         ] if len(designs) > 1 else [])]

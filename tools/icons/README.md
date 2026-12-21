@@ -1,7 +1,7 @@
 # Icon studio
 
 Generate an offline editor with Python 3.9+ and open the HTML in a modern browser.
-The controls are in Polish. This authoring tool runs from source and does not
+This authoring tool runs from source and does not
 belong in an app's installed scripts or runtime.
 
 ```sh
@@ -15,17 +15,17 @@ rotate or uniform scale, and black or unpainted paths with explicit presentation
 attributes. Convert text to outlines. Flatten styles, shapes and dependencies
 first. Keep guides out of source artwork. The editor supports this subset only.
 
-1. Choose a project or load an editable SVG with **Wczytaj SVG**. Compare a
-   second image with **Porównaj SVG**. Reference images never enter the export.
-2. Use **Pokaż siatkę** to compare size and spacing. Move the project by
+1. Choose a project or load an editable SVG with **Load SVG**. Compare a
+   second image with **Compare SVG**. Reference images never enter the export.
+2. Use **Show grid** to compare size and spacing. Move the project by
    selecting another tile. Check the original and the variant at 108 px in
-   **Powiększenie**. Assess the actual target display separately.
+   **Zoom**. Assess the actual target display separately.
 3. Scale or move the glyph. The frame stays fixed. The stroke lock compensates
    explicit and inherited strokes, including nested uniform group scales.
    Filled shapes scale with their outlines. Tune type or filled details in the
-   source editor. Use **Przywróć oryginał** to discard edits. Switching projects
+   source editor. Use **Restore original** to discard edits. Switching projects
    also resets controls, so export wanted changes first.
-4. Save the current variant with **Pobierz SVG**. Bounds use an alpha threshold
+4. Save the current variant with **Download SVG**. Bounds use an alpha threshold
    of 50% at 8 samples per unit on each axis. Coverage uses summed alpha without
    the frame. A grid or stroke warning is a review prompt. Check the exported
    vector against the project's own standard and inspect small gaps by eye.

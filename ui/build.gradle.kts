@@ -15,6 +15,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    kotlinOptions { jvmTarget = "17" }  // same bytecode on JDK 17 and 21
     defaultConfig { minSdk = 31 }
     buildFeatures { compose = true }
     testOptions.unitTests.isIncludeAndroidResources = true
